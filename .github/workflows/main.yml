@@ -9,10 +9,18 @@ jobs:
   update-readme:
     name: Update the WakaTime Stat
     runs-on: ubuntu-latest
+    env:
+      WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
     steps:
-      - uses: avinal/Profile-Readme-WakaTime@master
+      - name: Update stats
+        if: env.WAKATIME_API_KEY != ''
+        uses: avinal/Profile-Readme-WakaTime@master
         with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          WAKATIME_API_KEY: ${{ env.WAKATIME_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           BRANCH: "main"
           STATS_RANGE: last_7_days
+
+      - name: Warn about missing WakaTime API key
+        if: env.WAKATIME_API_KEY == ''
+        run: echo "::warning::WAKATIME_API_KEY repository secret is not configured; skipping the WakaTime stats update."
