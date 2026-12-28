@@ -1,6 +1,5 @@
 ## Hi 👋, I'm Jay
 
-**I graduated from the Department of Computer Science and Information Engineering, and I am currently working toward a career in software engineering.**
 - I am currently focusing on application development related to front-end, back-end, and desktop programming.
 - Reach me at renjiewang0714@gmail.com
 
